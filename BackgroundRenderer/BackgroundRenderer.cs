@@ -120,7 +120,7 @@ namespace BackgroundRenderer
 				string outputFile = TempPath + $"debug_{space.EditorID}.dds";
 				string esmPaths = await GetEsmPaths(space);
 
-				string renderCommand = $"{Fo76UtilsRenderPath} \"{esmPaths}\" {outputFile} {resolution} {resolution} " +
+				string renderCommand = $"{Fo76UtilsRenderPath}  {esmPaths}  {outputFile} {resolution} {resolution} " +
 					$"\"{GameDataPath.WithoutTrailingSlash()}\" {(space.IsWorldspace ? $"-btd \"{GameTerrainPath}\"" : string.Empty)} " +
 					$"-w 0x{space.FormID.ToFixedFormId().ToHex()} -l 0 -cam {scale} 180 0 0 {cameraX} {cameraY} {cameraZ} " +
 					$"-light 1.8 65 180 -rq 0 -scol 1 -ssaa 0 -ltxtres 64 -mlod 4 -xm effects";
@@ -221,7 +221,7 @@ namespace BackgroundRenderer
 			{
 				string outputFile = TempPath + $"debug_{space.EditorID}_Z{height}.dds";
 
-				string renderCommand = $"{Fo76UtilsRenderPath} \"{esmPaths}\" {outputFile} {MapImageResolution} {MapImageResolution} " +
+				string renderCommand = $"{Fo76UtilsRenderPath} {esmPaths} {outputFile} {MapImageResolution} {MapImageResolution} " +
 					$"\"{GameDataPath.WithoutTrailingSlash()}\" {(space.IsWorldspace ? $"-btd \"{GameTerrainPath}\"" : string.Empty)} " +
 					$"-w 0x{space.FormID.ToFixedFormId().ToHex()} -l 0 -cam {MapImageResolution / space.MaxRange} 180 0 0 {space.CenterX} {space.CenterY} {height} " +
 					$"-light 1.8 65 180 -rq 0 -scol 1 -ssaa 0 -ltxtres 64 -mlod 4 -xm effects";
@@ -264,7 +264,7 @@ namespace BackgroundRenderer
 			double scale = renderResolution / space.MaxRange;
 			string esmPaths = await GetEsmPaths(space);
 
-			string renderCommand = $"{Fo76UtilsRenderPath} \"{esmPaths}\" {ddsFile} {renderResolution} {renderResolution} " +
+			string renderCommand = $"{Fo76UtilsRenderPath} {esmPaths} {ddsFile} {renderResolution} {renderResolution} " +
 				$"\"{GameDataPath.WithoutTrailingSlash()}\" {terrainString}" +
 				$"-w 0x{space.FormID.ToFixedFormId().ToHex()} -l 0 -cam {scale} 180 0 0 {space.CenterX} {space.CenterY} {GetSpaceCameraHeight(space)} " +
 				$"-light 1.8 65 180 -lcolor 1.1 0xD6CCC7 0.9 -1 -1 -rq {1 + 2 + 12 + (space.IsWorldspace ? 0 : 32) + 256 + 1024} -ssaa 2 " +
@@ -286,7 +286,7 @@ namespace BackgroundRenderer
 				string waterMaskDDS = TempPath + space.EditorID + WaterMaskAddendum + ".dds";
 				string waterMaskFinalFile = WorldPath + space.EditorID + WaterMaskAddendum + MaskImageFileType;
 
-				string waterMaskRenderCommand = $"{Fo76UtilsRenderPath} \"{esmPaths}\" {waterMaskDDS} {renderResolution} {renderResolution} " +
+				string waterMaskRenderCommand = $"{Fo76UtilsRenderPath} {esmPaths} {waterMaskDDS} {renderResolution} {renderResolution} " +
 					$"\"{GameDataPath.WithoutTrailingSlash()}\" {terrainString} -w 0x{space.FormID.ToFixedFormId().ToHex()} -l 0 -cam {scale} 180 0 0 {space.CenterX} {space.CenterY} {GetSpaceCameraHeight(space)} " +
 					$"-light 1 0 0 -ssaa 2 -watermask 1 -xm water " +
 					$"{ExcludeModelsParameter}";
@@ -332,7 +332,7 @@ namespace BackgroundRenderer
 				string outputFile = $"{outputPath}{tile.XId}.{tile.YId}.dds";
 				string finalFile = tile.GetFilePath();
 
-				string renderCommand = $"{Fo76UtilsRenderPath} \"{esmPaths}\" {outputFile} {SpotlightTileSize} {SpotlightTileSize} " +
+				string renderCommand = $"{Fo76UtilsRenderPath} {esmPaths} {outputFile} {SpotlightTileSize} {SpotlightTileSize} " +
 					$"\"{GameDataPath.WithoutTrailingSlash()}\" {(space.IsWorldspace ? $"-btd \"{GameTerrainPath}\"" : string.Empty)} " +
 					$"-r {tile.XId * SpotlightScale} {tile.YId * SpotlightScale} {(tile.XId + 1) * SpotlightScale} {(tile.YId + 1) * SpotlightScale} " +
 					$"-w 0x{space.FormID.ToFixedFormId().ToHex()} -l 0 -cam {scale} 180 0 0 {tile.XCenter} {tile.YCenter} {GetSpaceCameraHeight(space)} " +
