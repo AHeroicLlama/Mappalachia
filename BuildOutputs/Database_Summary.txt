@@ -1,11 +1,11 @@
 MD5 Checksum
-0196216F9FBE7EAD47F09F59D613BE0D
+29C1F2B4421B69C46DBF2A8780C73F9C
 
 Size
 564972 KB
 
 Built At UTC
-01/12/2026 17:56:29
+01/12/2026 20:20:04
 
 CSV Imported with SQLite Version
 3.54.1 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76 (64-bit)
@@ -444,7 +444,7 @@ APPALACHIA,CabinMarker,Alpine River Cabins
 APPALACHIA,CabinMarker,Autumn Acre Cabin
 APPALACHIA,CabinMarker,Bailey Family Cabin
 APPALACHIA,CabinMarker,Camp Adams
-APPALACHIA,CabinMarker,Camp Liberty South
+APPALACHIA,CabinMarker,Camp Liberty
 APPALACHIA,CabinMarker,Groves Family Cabin
 APPALACHIA,CabinMarker,Investigator's Cabin
 APPALACHIA,CabinMarker,Isolated Cabin
@@ -524,7 +524,7 @@ APPALACHIA,EncampmentMarker,Mary's Rock Tunnel
 APPALACHIA,EncampmentMarker,Milepost Zero
 APPALACHIA,EncampmentMarker,Overseer's Camp
 APPALACHIA,EncampmentMarker,Overseer's Home
-APPALACHIA,EncampmentMarker,Skyline Raider Camp
+APPALACHIA,EncampmentMarker,Skyline Blockade
 APPALACHIA,EncampmentMarker,Striker Row
 APPALACHIA,EncampmentMarker,Sylvie & Sons Logging Camp
 APPALACHIA,EncampmentMarker,The Trading Post
@@ -675,7 +675,6 @@ APPALACHIA,OverlookMarker,Scenic Overlook
 APPALACHIA,PalaceWindingPathMarker,Palace of the Winding Path
 APPALACHIA,PierMarker,Summersville Docks
 APPALACHIA,PondLakeMarker,Big Maw
-APPALACHIA,PondLakeMarker,Camp Liberty North
 APPALACHIA,PondLakeMarker,Fisherman's Rest
 APPALACHIA,PondLakeMarker,Gnarled Shallows
 APPALACHIA,PondLakeMarker,Gulper Lagoon
@@ -689,6 +688,7 @@ APPALACHIA,PondLakeMarker,The Bullengrube
 APPALACHIA,PondLakeMarker,Three Ponds
 APPALACHIA,PondLakeMarker,Toxic Dried Lakebed
 APPALACHIA,PondLakeMarker,Twin Lakes
+APPALACHIA,PondLakeMarker,White Rock Falls
 APPALACHIA,PowerPlantMarker,Monongah Power Plant
 APPALACHIA,PowerPlantMarker,Poseidon Energy Plant WV-06
 APPALACHIA,PowerPlantMarker,Thunder Mountain Power Plant
@@ -734,8 +734,8 @@ APPALACHIA,QuarryMarker,Kerwood Mine
 APPALACHIA,QuarryMarker,Monongah Mine
 APPALACHIA,QuarryMarker,Old Crimora Mines
 APPALACHIA,QuarryMarker,Old Mold Quarry
-APPALACHIA,QuarryMarker,Pioneer Spelunking Camp
 APPALACHIA,QuarryMarker,Quarry X3
+APPALACHIA,QuarryMarker,Riprap Overlook
 APPALACHIA,QuarryMarker,The Burning Mine
 APPALACHIA,RadioTowerMarker,KMAX Transmission
 APPALACHIA,RadioTowerMarker,Relay Tower DP-B5-21
@@ -830,7 +830,6 @@ APPALACHIA,Vault96Marker,Vault 96
 APPALACHIA,VaultMarker,Vault-Tec University
 APPALACHIA,WhitespringResort,The Whitespring North Entrance
 APPALACHIA,WhitespringResort,The Whitespring Resort
-APPALACHIA,WoodShackMarker,Abandoned Farm
 APPALACHIA,WoodShackMarker,Big Fred's BBQ Shack
 APPALACHIA,WoodShackMarker,Bootlegger's Shack
 APPALACHIA,WoodShackMarker,Darling Sister's Lab
@@ -838,6 +837,7 @@ APPALACHIA,WoodShackMarker,Hunter's Shack
 APPALACHIA,WoodShackMarker,Lewis & Sons Farming Supply
 APPALACHIA,WoodShackMarker,Lost Home
 APPALACHIA,WoodShackMarker,Moonshiner's Shack
+APPALACHIA,WoodShackMarker,Moorman's Run Outpost
 APPALACHIA,WoodShackMarker,Mountainside Bed & Breakfast
 APPALACHIA,WoodShackMarker,Old Danielson Cabin
 APPALACHIA,WoodShackMarker,Southhampton Estate
