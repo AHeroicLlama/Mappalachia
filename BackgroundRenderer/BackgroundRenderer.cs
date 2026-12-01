@@ -120,7 +120,7 @@ namespace BackgroundRenderer
 				string outputFile = TempPath + $"debug_{space.EditorID}.dds";
 				string esmPaths = await GetEsmPaths(space);
 
-				string renderCommand = $"{Fo76UtilsRenderPath} \"{esmPaths}\" {outputFile} {resolution} {resolution} " +
+				string renderCommand = $"{Fo76UtilsRenderPath}  {esmPaths}  {outputFile} {resolution} {resolution} " +
 					$"\"{GameDataPath.WithoutTrailingSlash()}\" {(space.IsWorldspace ? $"-btd \"{GameTerrainPath}\"" : string.Empty)} " +
 					$"-w 0x{space.FormID.ToFixedFormId().ToHex()} -l 0 -cam {scale} 180 0 0 {cameraX} {cameraY} {cameraZ} " +
 					$"-light 1.8 65 180 -rq 0 -scol 1 -ssaa 0 -ltxtres 64 -mlod 4 -xm effects";
@@ -221,7 +221,7 @@ namespace BackgroundRenderer
 			{
 				string outputFile = TempPath + $"debug_{space.EditorID}_Z{height}.dds";
 
-				string renderCommand = $"{Fo76UtilsRenderPath} \"{esmPaths}\" {outputFile} {MapImageResolution} {MapImageResolution} " +
+				string renderCommand = $"{Fo76UtilsRenderPath} {esmPaths} {outputFile} {MapImageResolution} {MapImageResolution} " +
 					$"\"{GameDataPath.WithoutTrailingSlash()}\" {(space.IsWorldspace ? $"-btd \"{GameTerrainPath}\"" : string.Empty)} " +
 					$"-w 0x{space.FormID.ToFixedFormId().ToHex()} -l 0 -cam {MapImageResolution / space.MaxRange} 180 0 0 {space.CenterX} {space.CenterY} {height} " +
 					$"-light 1.8 65 180 -rq 0 -scol 1 -ssaa 0 -ltxtres 64 -mlod 4 -xm effects";
@@ -264,7 +264,7 @@ namespace BackgroundRenderer
 			double scale = renderResolution / space.MaxRange;
 			string esmPaths = await GetEsmPaths(space);
 
-			string renderCommand = $"{Fo76UtilsRenderPath} \"{esmPaths}\" {ddsFile} {renderResolution} {renderResolution} " +
+			string renderCommand = $"{Fo76UtilsRenderPath} {esmPaths} {ddsFile} {renderResolution} {renderResolution} " +
 				$"\"{GameDataPath.WithoutTrailingSlash()}\" {terrainString}" +
 				$"-w 0x{space.FormID.ToFixedFormId().ToHex()} -l 0 -cam {scale} 180 0 0 {space.CenterX} {space.CenterY} {GetSpaceCameraHeight(space)} " +
 				$"-light 1.8 65 180 -lcolor 1.1 0xD6CCC7 0.9 -1 -1 -rq {1 + 2 + 12 + (space.IsWorldspace ? 0 : 32) + 256 + 1024} -ssaa 2 " +
@@ -286,7 +286,7 @@ namespace BackgroundRenderer
 				string waterMaskDDS = TempPath + space.EditorID + WaterMaskAddendum + ".dds";
 				string waterMaskFinalFile = WorldPath + space.EditorID + WaterMaskAddendum + MaskImageFileType;
 
-				string waterMaskRenderCommand = $"{Fo76UtilsRenderPath} \"{esmPaths}\" {waterMaskDDS} {renderResolution} {renderResolution} " +
+				string waterMaskRenderCommand = $"{Fo76UtilsRenderPath} {esmPaths} {waterMaskDDS} {renderResolution} {renderResolution} " +
 					$"\"{GameDataPath.WithoutTrailingSlash()}\" {terrainString} -w 0x{space.FormID.ToFixedFormId().ToHex()} -l 0 -cam {scale} 180 0 0 {space.CenterX} {space.CenterY} {GetSpaceCameraHeight(space)} " +
 					$"-light 1 0 0 -ssaa 2 -watermask 1 -xm water " +
 					$"{ExcludeModelsParameter}";
@@ -317,19 +317,9 @@ namespace BackgroundRenderer
 			Directory.CreateDirectory(outputPath);
 			Directory.CreateDirectory(finalPath);
 
-			List<SpotlightTile> tiles = space.GetTiles();
-			List<Region> worldBorderRegions = await space.GetWorldBorders();
+			List<SpotlightTile> tiles = await GetInBoundsSpotlightTilesForSpace(space);
+
 			string esmPaths = await GetEsmPaths(space);
-
-			if (worldBorderRegions.Count > 0)
-			{
-				tiles = tiles.Where(t => t.IntersectsRegions(worldBorderRegions)).ToList();
-			}
-
-			if (!space.IsWorldspace)
-			{
-				tiles = tiles.Where(t => t.HasEntities().Result).ToList();
-			}
 
 			StdOutWithColor($"Spotlight Rendering {tiles.Count} tile{Pluralize(tiles)} of {space.EditorID}", ColorInfo);
 
@@ -342,7 +332,7 @@ namespace BackgroundRenderer
 				string outputFile = $"{outputPath}{tile.XId}.{tile.YId}.dds";
 				string finalFile = tile.GetFilePath();
 
-				string renderCommand = $"{Fo76UtilsRenderPath} \"{esmPaths}\" {outputFile} {SpotlightTileSize} {SpotlightTileSize} " +
+				string renderCommand = $"{Fo76UtilsRenderPath} {esmPaths} {outputFile} {SpotlightTileSize} {SpotlightTileSize} " +
 					$"\"{GameDataPath.WithoutTrailingSlash()}\" {(space.IsWorldspace ? $"-btd \"{GameTerrainPath}\"" : string.Empty)} " +
 					$"-r {tile.XId * SpotlightScale} {tile.YId * SpotlightScale} {(tile.XId + 1) * SpotlightScale} {(tile.YId + 1) * SpotlightScale} " +
 					$"-w 0x{space.FormID.ToFixedFormId().ToHex()} -l 0 -cam {scale} 180 0 0 {tile.XCenter} {tile.YCenter} {GetSpaceCameraHeight(space)} " +
@@ -389,67 +379,6 @@ namespace BackgroundRenderer
 			SqliteConnection connection = GetNewConnection();
 			List<string> esmNames = await CommonDatabase.GetEsmNameWithMasters(connection, GetEsmNumber(space.FormID));
 			return string.Join(",", esmNames.Select(n => $"\"{GameDataPath}{n}\""));
-		}
-
-		// Return if this tile contains any entities
-		static async Task<bool> HasEntities(this SpotlightTile tile)
-		{
-			string countQuery = $"SELECT count(*) as count FROM Position WHERE SpaceFormID = {tile.Space.FormID} AND " +
-				$"x >= {tile.XCenter - TileRadius} AND x <= {tile.XCenter + TileRadius} AND y >= {tile.YCenter - TileRadius} AND y <= {tile.YCenter + TileRadius}";
-
-			SqliteDataReader reader = await GetReader(GetNewConnection(), countQuery);
-			reader.Read();
-
-			return Convert.ToInt32(reader["count"]) > 0;
-		}
-
-		// Returns if the tile intersects any of the regions
-		static bool IntersectsRegions(this SpotlightTile tile, List<Region> regions)
-		{
-			foreach (Region region in regions)
-			{
-				if (region.Points.Count == 0)
-				{
-					throw new ArgumentException($"Region {region.EditorID} has no points");
-				}
-
-				// First case - The tile is at least partly within the region because the center of it is
-				// It may not be wholly contained
-				if (region.ContainsPoint(new Coord(tile.XCenter, tile.YCenter)))
-				{
-					return true;
-				}
-
-				// Edge cases
-				// Test if any of the 4 edges of the tile intersect any of the region's edges
-				for (int i = 0; i < region.Points.Count; i++)
-				{
-					int j = i + 1;
-
-					if (i == region.Points.Count - 1)
-					{
-						j = 0;
-					}
-
-					Coord regionPointA = region.Points[i].Coord;
-					Coord regionPointB = region.Points[j].Coord;
-
-					Coord topLeft = new Coord(tile.XCenter - TileRadius, tile.YCenter + TileRadius);
-					Coord topRight = new Coord(tile.XCenter + TileRadius, tile.YCenter + TileWidth);
-					Coord bottomLeft = new Coord(tile.XCenter - TileRadius, tile.YCenter - TileRadius);
-					Coord bottomRight = new Coord(tile.XCenter + TileRadius, tile.YCenter - TileRadius);
-
-					if (GeometryHelper.LinesIntersect(regionPointA, regionPointB, topLeft, topRight) ||
-						GeometryHelper.LinesIntersect(regionPointA, regionPointB, bottomLeft, bottomRight) ||
-						GeometryHelper.LinesIntersect(regionPointA, regionPointB, topLeft, bottomLeft) ||
-						GeometryHelper.LinesIntersect(regionPointA, regionPointB, topRight, bottomRight))
-					{
-						return true;
-					}
-				}
-			}
-
-			return false;
 		}
 
 		// Returns a list of Spaces gathered from the user, for rendering

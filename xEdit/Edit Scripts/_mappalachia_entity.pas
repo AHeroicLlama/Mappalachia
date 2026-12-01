@@ -47,7 +47,7 @@ unit _mappalachia_entity;
 				signature := StringReplace(signature, '"', '', [rfReplaceAll]); // Strip the category to its 4-char identifier
 
 				// Don't export data for Cells or Worldspaces, as they won't contain themselves
-				// PGTR Skip temp PTS hack
+				// PGTR Skip temp XEdit error workaround
 				if (signature = 'CELL') or (signature = 'WRLD') or (signature = 'PGTR') then continue;
 
 				AddMessage('Entity: ' + signature);

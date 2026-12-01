@@ -57,11 +57,14 @@ namespace Library
 
 		public static Dictionary<string, string> MarkerLabelCorrection { get; } = new Dictionary<string, string>()
 		{
+			{ "Abandoned Farm", "Moorman's Run Outpost" },
 			{ "Abraxodyne Storage Depot", "Meadow Breeze Storage Depot" },
 			{ "Animal Cave", "Hopewell Cave" },
 			{ "Bleeding Kate's Grinder", "Bleeding Kate's Grindhouse" },
 			{ "Building Summersville Dam", "Summersville Dam" },
 			{ "Burning Mine", "The Burning Mine" },
+			{ "Camp Liberty North", "White Rock Falls" },
+			{ "Camp Liberty South", "Camp Liberty" },
 			{ "Cranberry Bog Region", "Quarry X3" },
 			{ "Cranberry Glade", "Sacramental Glade" },
 			{ "Crater Outpost", "Crater Watchstation" },
@@ -84,6 +87,7 @@ namespace Library
 			{ "Mountain Region", "Colonel Kelly Monument" },
 			{ "Nuked Crater", "Foundation Outpost" },
 			{ "Pine Bluff Overlook", "Prospect Hill" },
+			{ "Pioneer Spelunking Camp", "Riprap Overlook" },
 			{ "Relay Tower 2", "Relay Tower HN-B1-12" },
 			{ "Relay Tower 3", "Relay Tower DP-B5-21" },
 			{ "Relay Tower 4", "Relay Tower LW-B1-22" },
@@ -92,6 +96,7 @@ namespace Library
 			{ "Schram Homestead", "Silva Homestead" },
 			{ "Shenandoah Weather Station", "Hawksbill Weather Station" },
 			{ "Shining Creek Caverns", "Shining Creek Cavern" },
+			{ "Skyline Raider Camp", "Skyline Blockade" },
 			{ "Sundew Grove 02", "Veiled Sundew Grove" },
 			{ "Sundew Grove 03", "Creekside Sundew Grove" },
 			{ "The Burrows", "The Burrows South" },
